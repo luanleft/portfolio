@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141125">
+  <meta name="description" content="Luan Magalhães, estudante de ADS no Rio de Janeiro. Experiência em suporte de TI e projetos de desenvolvimento.">
+  <title>Luan Magalhães · Suporte de TI e desenvolvimento</title>
+  <link rel="icon" href="assets/pc.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/PixelifySans.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project-filter.css">
+  <noscript>
+    <style>
+      .workshop-canvas,.map-stops,.atlas-status,.weather,.place span,.place time { display: none; }
+      .workshop-scene img { image-rendering: pixelated; width: 100%; height: auto; }
+      .site-header { position: static; }
+      .header-inner { height: auto; min-height: var(--bar); flex-wrap: wrap; gap: 4px 20px; padding-block: 12px; }
+      .site-header nav { position: static; padding: 0; box-shadow: none; }
+    </style>
+  </noscript>
+  <script src="assets/oficina.js" defer></script>
+  <script src="assets/som.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="project-filter.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-spark" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M7 0h2v4h1v2h2v1h4v2h-4v1h-2v2H9v4H7v-4H6v-2H4V9H0V7h4V6h2V4h1Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M5 0h6v1h2v2h1v7h-2v2h-2v2H9v2H7v-2H6v-2H4v-2H2V3h1V1h2Zm1 4v4h4V4Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M0 2h7v2h8v3H2v6h1V8h13v3h-1v3H0Z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M9 2h2v2h2v2h2v4h-2v2h-2v2H9v-3h2V9H1V7h10V5H9Z"/></symbol>
+    <symbol id="i-out" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M4 2h10v10h-2V6h-2v2H8v2H6v2H4v2H2v-2h2v-2h2V8h2V6h2V4H4Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M7 0h2v3H7zm0 13h2v3H7zM0 7h3v2H0zm13 0h3v2h-3zM2 2h2v2H2zm10 0h2v2h-2zM2 12h2v2H2zm10 0h2v2h-2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M6 1h3v1H7v2H6v4h1v1h1v1h2v1h3v-1h2v2h-2v2h-2v1H5v-1H3v-2H1V4h2V2h3zm6 1h1v2h2v1h-2v2h-1V5h-2V4h2Z"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M5 2h6v1h2v3h2v1h1v3H0V6h2V5h2V3h1ZM3 11h2v3H3Zm4 1h2v4H7Zm4-1h2v3h-2Z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M1 1h6v2H3v4H1Zm8 0h6v6h-2V3H9ZM1 9h2v4h4v2H1Zm12 0h2v6H9v-2h4Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M3 2h4v12H3Zm6 0h4v12H9Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M4 2h2v1h2v1h2v2h2v1h2v2h-2v1h-2v2H8v1H6v1H4Z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M5 3h3V2h4V1h3v11h-1v1h-4v-1H9V9h1V8h3V5h-3v1H7v8H6v1H2v-1H1v-3h1v-1h3Z"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M2 0h2v2h2v2h2v2h2v2h2v2H9v2h2v3H8v-2H6v-2H4v2H2Z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M2 5h3v2h2v2h2V7h2V5h3v2h-2v2h-2v2H9v1H7v-1H6V9H4V7H2Z"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M2 2h3v2h2v2h2V4h2V2h3v3h-2v2h-2v2h2v2h2v3h-3v-2H9v-2H7v2H5v2H2v-3h2V9h2V7H4V5H2Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M1 2h6v1h2V2h6v1h1v11h-6v1H6v-1H0V3h1Zm1 2v8h5V5H6V4Zm12 0h-4v1H9v7h5Z"/></symbol>
+    <symbol id="i-tools" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M1 1h3v1h1v2h2v2h2V3h2V1h4v2h-2v3h3v2h-2v1h-4v1h1v1h2v2h1v2h-3v-1H9v-2H7v-1H6v1H5v2H4v1H1v-3h1v-1h2v-1h1V8h1V7H5V6H3V5H2V4H1Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M0 2h16v12H0Zm2 2v1h2v1h2v1h4V6h2V5h2V4Zm0 3v5h12V7h-2v1h-2v1H6V8H4V7Z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M8 .5a7.65 7.65 0 0 0-2.42 14.91c.38.07.52-.16.52-.37v-1.43c-2.13.46-2.58-.9-2.58-.9-.35-.88-.85-1.12-.85-1.12-.7-.47.05-.46.05-.46.77.05 1.18.79 1.18.79.69 1.18 1.8.84 2.24.64.07-.5.27-.84.49-1.04-1.7-.19-3.49-.85-3.49-3.78 0-.83.3-1.52.79-2.05-.08-.19-.34-.97.08-2.02 0 0 .64-.21 2.11.78a7.3 7.3 0 0 1 3.84 0c1.47-.99 2.11-.78 2.11-.78.42 1.05.16 1.83.08 2.02.49.53.79 1.22.79 2.05 0 2.94-1.8 3.59-3.5 3.78.28.24.52.7.52 1.42v2.1c0 .21.14.44.53.37A7.65 7.65 0 0 0 8 .5Z"/></symbol>
+    <symbol id="i-in" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M1 1h3v3H1zm0 5h3v9H1zm5 0h3v1h1V6h3v1h1v1h1v7h-3V9H9v6H6Z"/></symbol>
+  </svg>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" aria-label="Luan Magalhães, início"><img src="assets/pc.svg" width="36" height="34" alt="">luanleft</a>
+      <nav id="menu" aria-label="Navegação principal">
+        <a href="#inicio" aria-current="location">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#cursos">Cursos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <button class="radio" type="button" aria-label="Música da oficina" aria-pressed="false" title="Ligar música" hidden><svg class="ico i-music" aria-hidden="true"><use href="#i-music"/></svg><span>Ligar som</span><i aria-hidden="true"></i></button>
+        <button class="toggle-menu" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false" hidden><span></span></button>
+      </div>
+    </div>
+    <div class="read-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="sky" aria-hidden="true"></div>
+      <canvas class="rio" width="720" height="90" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="place"><svg class="ico i-pin" aria-hidden="true"><use href="#i-pin"/></svg> Rio de Janeiro, SJM <span aria-hidden="true"></span><time aria-label="Hora local no Rio"></time></p>
+          <h1 id="hero-title"><span>Luan<span class="sparkles"><svg class="ico i-spark" aria-hidden="true"><use href="#i-spark"/></svg><svg class="ico i-spark" aria-hidden="true"><use href="#i-spark"/></svg><svg class="ico i-spark" aria-hidden="true"><use href="#i-spark"/></svg></span></span> <em>Magalhães</em></h1>
+          <p class="headline">Suporte de TI <span>&amp;</span> desenvolvimento</p>
+          <p class="intro">Comecei ajudando colegas com os caixas e as impressoras de uma loja. Hoje curso ADS na UNINTER e crio sites e APIs com Java e JavaScript.</p>
+          <div class="actions">
+            <a class="button primary" href="#projetos"><svg class="ico i-folder" aria-hidden="true"><use href="#i-folder"/></svg>Ver projetos</a>
+            <a class="button secondary" href="https://github.com/luanleft"><svg class="ico i-github" aria-hidden="true"><use href="#i-github"/></svg>GitHub<svg class="ico i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+        </div>
+        <div class="workshop-slot" id="oficina">
+          <section class="atlas" aria-labelledby="atlas-title">
+            <header class="atlas-head">
+              <h2 id="atlas-title"><img width="23" height="21" src="assets/pc.svg" alt=""> Oficina do Luan</h2>
+              <div class="weather" role="group" aria-label="Clima na janela">
+                <button type="button" title="Pôr do sol" aria-label="Pôr do sol" data-weather="0" aria-pressed="true"><svg class="ico i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+                <button type="button" title="Noite" aria-label="Noite" data-weather="1" aria-pressed="false"><svg class="ico i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+                <button type="button" title="Chuva" aria-label="Chuva" data-weather="2" aria-pressed="false"><svg class="ico i-rain" aria-hidden="true"><use href="#i-rain"/></svg></button>
+              </div>
+            </header>
+            <div class="workshop-scene">
+              <noscript><img src="assets/oficina.png" width="352" height="224" alt="Computador, café e caderno na mesa. Um gato descansa na janela com vista para o Pão de Açúcar."></noscript>
+              <canvas class="workshop-canvas" width="352" height="224" role="img" aria-label="Mesa com computador, caderno e arquivos. Um gato descansa na janela com vista para o Pão de Açúcar."></canvas>
+              <div class="map-stops" role="group" aria-label="Objetos da oficina">
+                <button type="button" class="map-stop spot-0" data-stop="0" aria-label="Suporte, computador" aria-haspopup="dialog"><span class="marker" aria-hidden="true"></span><span class="hint">Suporte</span></button>
+                <button type="button" class="map-stop spot-1" data-stop="1" aria-label="Formação, caderno" aria-haspopup="dialog"><span class="marker" aria-hidden="true"></span><span class="hint">Formação</span></button>
+                <button type="button" class="map-stop spot-2" data-stop="2" aria-label="Projetos, caixa de arquivos" aria-haspopup="dialog"><span class="marker" aria-hidden="true"></span><span class="hint">Projetos</span></button>
+                <button type="button" class="map-stop spot-cat" data-stop="3" aria-label="Fazer carinho no gato"><span class="hint">Fazer carinho</span></button>
+              </div>
+            </div>
+            <div class="atlas-status">
+              <p><svg class="ico i-cursor" aria-hidden="true"><use href="#i-cursor"/></svg><span class="status">Clique nos objetos para explorar</span></p>
+              <button type="button" class="pause" aria-label="Pausar animações" title="Pausar animações"><svg class="ico i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="ico i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+              <button type="button" class="zoom" aria-label="Ampliar oficina" title="Ampliar oficina"><svg class="ico i-expand" aria-hidden="true"><use href="#i-expand"/></svg><svg class="ico i-cross" aria-hidden="true"><use href="#i-cross"/></svg></button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <a class="scroll-down" href="#sobre" aria-label="Ir para Sobre mim"><svg class="ico i-down" aria-hidden="true"><use href="#i-down"/></svg><svg class="ico i-down" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </section>
+
+    <section class="section about" id="sobre" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <figure class="portrait">
+          <img src="assets/foto-luan.png" alt="Retrato de Luan Magalhães" width="711" height="948" loading="lazy" decoding="async">
+          <figcaption>Luan Magalhães <span>f(x)</span></figcaption>
+        </figure>
+        <div class="prose">
+          <p class="label"><svg class="ico i-heart" aria-hidden="true">></svg>Sobre mim</p>
+          <h2 id="about-title">Da loja para o código<span>.</span></h2>
+          <p id="experiencia">Trabalhei como <strong>Jovem Aprendiz na Americanas</strong> de abril de 2024 a junho de 2025. Entre o atendimento e o backoffice, ajudava a equipe quando o caixa travava ou a impressora térmica parava de funcionar.</p>
+          <p id="formacao">Curso <strong>Análise e Desenvolvimento de Sistemas na UNINTER</strong>, com conclusão prevista para 2027. Uso os projetos da faculdade e os que faço por conta própria para praticar Java, Spring Boot e desenvolvimento web.</p>
+          <a class="inline-link" href="#cursos">Ver cursos e certificações <svg class="ico i-next" aria-hidden="true"><use href="#i-next"/></svg></a>
+          <p class="personal">Gosto de ficção científica, videogames e de abrir o Google Maps só pra passear por uma cidade que ainda não conheço.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projetos" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="project-heading">
+          <h2 id="projects-title"><svg class="ico i-folder" aria-hidden="true"><use href="#i-folder"/></svg>Projetos</h2>
+          <a class="inline-link" href="https://github.com/luanleft?tab=repositories">Todos os repositórios <svg class="ico i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <div class="project-filter" hidden>
+          <div class="project-filter-buttons" role="group" aria-label="Filtrar projetos por área">
+            <button type="button" data-project-filter="todos" aria-controls="project-grid" aria-pressed="true">Todos</button>
+            <button type="button" data-project-filter="backend" aria-controls="project-grid" aria-pressed="false">Back-end</button>
+            <button type="button" data-project-filter="frontend" aria-controls="project-grid" aria-pressed="false">Front-end</button>
+            <button type="button" data-project-filter="inclusao" aria-controls="project-grid" aria-pressed="false">Inclusão digital</button>
+            <button type="button" data-project-filter="estudos" aria-controls="project-grid" aria-pressed="false">Estudos</button>
+          </div>
+          <p class="project-filter-status" role="status" aria-atomic="true"></p>
+        </div>
+        <div class="project-grid" id="project-grid">
+          <article class="project" data-project-kind="backend">
+            <div class="project-art"><img src="assets/capa-baozi.svg" width="384" height="192" alt="" loading="lazy"></div>
+            <div class="project-body">
+              <p class="eyebrow">Java · Spring Boot</p>
+              <h3>Baozi Store</h3>
+              <p>API REST para cadastrar e consultar clientes, produtos e pedidos de uma loja fictícia.</p>
+              <details><summary>Detalhes técnicos</summary><p>O projeto usa Spring Data JPA, valida os dados enviados à API e roda com H2 ou MySQL. O repositório inclui instruções para rodar e exemplos de requisições.</p></details>
+              <div class="project-links"><a href="https://github.com/luanleft/baozi-store">Ver código<span class="sr-only"> do Baozi Store</span><svg class="ico i-out" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+            </div>
+          </article>
+          <article class="project" data-project-kind="frontend">
+            <div class="project-art"><img src="assets/capa-horizonte.svg" width="384" height="192" alt="" loading="lazy"></div>
+            <div class="project-body">
+              <p class="eyebrow">HTML · CSS · JavaScript</p>
+              <h3>Horizonte Viagens</h3>
+              <p>Um site responsivo com destinos e uma página de passagens para uma agência fictícia.</p>
+              <details><summary>Detalhes técnicos</summary><p>Usei CSS Grid e Flexbox para adaptar a apresentação a telas menores. O projeto inclui navegação entre páginas e um atalho de atendimento por WhatsApp.</p></details>
+              <div class="project-links"><a href="https://horizonte-viagens.vercel.app/">Abrir site<span class="sr-only"> Horizonte Viagens</span><svg class="ico i-out" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/luanleft/horizonte-viagens">Ver código<span class="sr-only"> do Horizonte Viagens</span><svg class="ico i-out" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+            </div>
+          </article>
+          <article class="project" data-project-kind="frontend inclusao">
+            <div class="project-art"><img src="assets/capa-digital.svg" width="384" height="192" alt="" loading="lazy"></div>
+            <div class="project-body">
+              <p class="eyebrow">Extensão universitária</p>
+              <h3>Capacitação Digital para Todos</h3>
+              <p>Guia para quem quer usar o Android, organizar arquivos e reconhecer golpes digitais.</p>
+              <details><summary>Detalhes técnicos</summary><p>O material tem busca por conteúdo, navegação por seções e temas claro e escuro. Fiz o site com HTML, CSS e JavaScript.</p></details>
+              <div class="project-links"><a href="https://luanleft.github.io/Capacitacao_Digital_Para_Todos/">Abrir site<span class="sr-only"> Capacitação Digital para Todos</span><svg class="ico i-out" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/luanleft/Capacitacao_Digital_Para_Todos">Ver código<span class="sr-only"> de Capacitação Digital para Todos</span><svg class="ico i-out" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+            </div>
+          </article>
+          <article class="project" data-project-kind="estudos">
+            <div class="project-art"><img src="assets/capa-cofrinho.svg" width="384" height="192" alt="" loading="lazy"></div>
+            <div class="project-body">
+              <p class="eyebrow">Java · Aplicação de console</p>
+              <h3>Cofrinho Virtual</h3>
+              <p>Exercício de programação orientada a objetos com inclusão, remoção e conversão de moedas para reais.</p>
+              <details><summary>Detalhes técnicos</summary><p>O projeto usa uma classe abstrata para representar moedas, implementações para real, dólar e euro, e taxas fixas no código.</p></details>
+              <div class="project-links"><a href="https://github.com/luanleft/cofrinho-java">Ver código<span class="sr-only"> do Cofrinho Virtual</span><svg class="ico i-out" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+            </div>
+          </article>
+          <article class="project" data-project-kind="frontend estudos">
+            <div class="project-art"><img src="assets/capa-cep.svg" width="384" height="192" alt="" loading="lazy"></div>
+            <div class="project-body">
+              <p class="eyebrow">JavaScript · Exercício da Alura</p>
+              <h3>Consulta de CEP</h3>
+              <p>Uma busca que preenche os dados de endereço a partir de um CEP brasileiro.</p>
+              <details><summary>Detalhes técnicos</summary><p>Implementei em JavaScript a consulta à API e o preenchimento do endereço. O HTML e o CSS vieram do exercício da Alura.</p></details>
+              <div class="project-links"><a href="https://github.com/luanleft/cep-alura">Ver código<span class="sr-only"> da Consulta de CEP</span><svg class="ico i-out" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+            </div>
+          </article>
+        </div>
+        <details class="archive">
+          <summary>Meus primeiros exercícios de programação</summary>
+          <ul>
+            <li><a href="https://github.com/luanleft/mochila-de-viagens">Mochila de Viagens</a><span>Lista de itens em JavaScript</span></li>
+            <li><a href="https://github.com/luanleft/game-forca">Jogo da Forca</a><span>Exercício de lógica em C</span></li>
+            <li><a href="https://luanleft.github.io/Portfolio_UNINTER/portfolio.html">Portfólio da UNINTER</a><span>Trabalho acadêmico</span></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="section courses" id="cursos" aria-labelledby="courses-title">
+      <div class="wrap">
+        <h2 id="courses-title"><svg class="ico i-book" aria-hidden="true"><use href="#i-book"/></svg>Cursos e certificações</h2>
+        <ul class="course-list">
+          <li><strong>Fundamentos de TI: Hardware e Software</strong><span>Fundação Bradesco · 2026</span></li>
+          <li><strong>Aprendizagem Profissional de Qualificação em Serviços de Vendas</strong><span>Senac RJ · ago. de 2025 · 1.140 horas</span></li>
+          <li><strong>Curso online de PHP</strong><span>Rocketseat · out. de 2024</span></li>
+          <li><strong>C: conhecendo a linguagem das linguagens</strong><span>Alura · mar. de 2024</span></li>
+          <li><strong>Formação Desenvolva aplicações Web com JavaScript</strong><span>Alura · fev. de 2024</span></li>
+          <li><strong>Git e GitHub: repositório, commit e versões</strong><span>Alura · mai. de 2023</span></li>
+          <li><strong>Formação A partir do zero: iniciante em programação</strong><span>Alura · mai. de 2023</span></li>
+          <li><strong>Linux I: conhecendo e utilizando o terminal</strong><span>Alura · abr. de 2023</span></li>
+          <li><strong>Arquitetura de computadores: por trás de como seu programa funciona</strong><span>Alura · mar. de 2023</span></li>
+          <li><strong>Java com Nélio Alves</strong><span>Udemy · Em andamento</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section contact" id="contato" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div><p class="label"><svg class="ico i-mail" aria-hidden="true"><use href="#i-mail"/></svg>Contato</p><h2 id="contact-title">Vamos conversar<span>?</span></h2></div>
+        <div><p>Busco oportunidades em suporte de TI e desenvolvimento. Você pode me chamar pelo LinkedIn ou acompanhar meus projetos no GitHub.</p><div class="actions"><a class="button primary" href="https://www.linkedin.com/in/luan-magalh%C3%A3es-5480b224b/"><svg class="ico i-in" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn<svg class="ico i-out" aria-hidden="true"><use href="#i-out"/></svg></a><a class="button secondary" href="https://github.com/luanleft"><svg class="ico i-github" aria-hidden="true"><use href="#i-github"/></svg>GitHub<svg class="ico i-out" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><span>Luan Magalhães</span><a href="#inicio">Voltar ao início <svg class="ico i-down" aria-hidden="true"><use href="#i-down"/></svg></a></div></footer>
+
+  <dialog id="expandida" aria-label="Oficina ampliada"></dialog>
+  <dialog id="ficha" aria-labelledby="ficha-title">
+    <div class="atlas-head">
+      <span class="ficha-label"></span>
+      <button type="button" class="close" aria-label="Fechar" autofocus><svg class="ico i-cross" aria-hidden="true"><use href="#i-cross"/></svg></button>
+    </div>
+    <div class="ficha-body" aria-live="polite" aria-atomic="true">
+      <p class="eyebrow"></p>
+      <h2 id="ficha-title"></h2>
+      <p class="description"></p>
+      <div class="ficha-links"><a class="inline-link"></a><a href="#cursos" class="inline-link" hidden>Ver cursos</a></div>
+    </div>
+    <div class="ficha-footer">
+      <button type="button" data-step="-1" aria-label="Objeto anterior"><svg class="ico i-next" aria-hidden="true"><use href="#i-next"/></svg></button>
+      <span class="ficha-count"></span>
+      <button type="button" data-step="1" aria-label="Próximo objeto"><svg class="ico i-next" aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
+
+
+
