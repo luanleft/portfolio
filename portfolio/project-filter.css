@@ -1,0 +1,14 @@
+.project-filter,.project-filter-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.project-filter { justify-content: space-between; margin-bottom: 28px; }
+.project-filter-buttons button {
+  min-height: 42px; padding: 8px 15px; border: 2px solid var(--border); background: var(--panel);
+  font: 600 1.06rem/1 var(--pixel); color: #ede3f4; box-shadow: 2px 3px #0f0b1d;
+}
+.project-filter-buttons button:hover { color: var(--mint); border-color: var(--mint); }
+.project-filter-buttons button[aria-pressed=true] { color: var(--night); background: var(--mint); border-color: var(--mint); box-shadow: 2px 3px #467363; }
+.project-filter-status { color: var(--muted); font: .93rem/1.5 var(--mono); }
+@media (max-width: 630px) {
+  .project-filter { gap: 16px; margin-bottom: 15px; }
+  .project-filter-buttons { gap: 8px; }
+  .project-filter-buttons button { font-size: .98rem; padding-inline: 11px; }
+}
